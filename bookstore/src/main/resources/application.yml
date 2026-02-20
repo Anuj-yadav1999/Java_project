@@ -1,0 +1,45 @@
+# ============================================================================
+# LESSON: APPLICATION CONFIGURATION
+# ============================================================================
+# Spring Boot uses application.yml (or .properties) for configuration.
+# YAML format is hierarchical and more readable than .properties.
+#
+# Spring Boot auto-configures most things, but you can override defaults here.
+# ============================================================================
+
+spring:
+  application:
+    name: bookstore-api
+
+  # H2 In-Memory Database configuration
+  datasource:
+    url: jdbc:h2:mem:bookstoredb          # "mem" = in-memory (data lost on restart)
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # JPA / Hibernate settings
+  jpa:
+    hibernate:
+      ddl-auto: create-drop               # auto-create tables from @Entity classes
+    show-sql: true                         # print SQL queries to console (great for learning!)
+    properties:
+      hibernate:
+        format_sql: true                   # format SQL for readability
+
+  # H2 Console — a web UI to browse your database!
+  # Access it at: http://localhost:8080/h2-console
+  # JDBC URL: jdbc:h2:mem:bookstoredb
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8080                               # The port your API runs on
+
+# Logging levels
+logging:
+  level:
+    com.learn.bookstore: DEBUG             # Show debug logs for our package
+    org.springframework.web: INFO
